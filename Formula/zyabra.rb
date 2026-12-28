@@ -5,13 +5,15 @@
   version "0.1.15"
   sha256 "f6926ac78a990c869fcba631d7d625cf7d46275449feeac3f946d9ad4a6a6d0d"
   license "MIT"
-  head "https://github.com/DmNep/zyabra.git", branch: "main"
+
+  depends_on :macos
+  depends_on arch: :arm64
 
   def install
     bin.install "zyabra-0.1.15-macos-aarch64" => "zyabra"
   end
 
   test do
-    assert_match "zyabra", shell_output("#{bin}/zyabra help")
+    assert_match "Зябра", shell_output("#{bin}/zyabra help")
   end
 end
